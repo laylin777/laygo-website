@@ -229,7 +229,7 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:900;color:var(--g)}
   <ul class="rules">
     <li>一般商品：日圓含稅價 × 0.23</li>
     <li>大體積商品：一律 × 0.25</li>
-    <li>單件 ¥30,000（約 NT$6,900）以上：× 0.23</li>
+    <li>單件 ¥30,000（約 NT$6,600）以上：× 0.22</li>
     <li>下單先付 50% 訂金，回台到貨通知後付尾款</li>
     <li>7-11 賣貨便：每位滿 ¥3,800（約 NT$874）免運，未滿加收 NT$38</li>
     <li>缺貨時訂金可選全額退回或抵下次</li>
@@ -412,10 +412,10 @@ const yen=document.getElementById("yen"),big=document.getElementById("big");
 const f=n=>n.toLocaleString("zh-TW");
 function calc(){
   const v=Math.max(0,Number(yen.value)||0);
-  const r=big.checked?0.25:0.23;
+  const r=big.checked?0.25:(v>=30000?0.22:0.23);
   const nt=Math.round(v*r);
   document.getElementById("ntd").textContent="NT$"+f(nt);
-  document.getElementById("how").textContent=`¥${f(v)} × ${r}`;
+  document.getElementById("how").textContent=`¥${f(v)} × ${r}${r===0.22?"（單件 ¥30,000 以上）":""}`;
   document.getElementById("ship").textContent=v>=3800?"賣貨便免運（單筆滿 ¥3,800）":"未滿 ¥3,800，賣貨便加收 NT$38";
 }
 document.getElementById("presets").innerHTML=[1200,3800,12000,35000].map(v=>`<button type="button" data-v="${v}">¥${f(v)}</button>`).join("");
